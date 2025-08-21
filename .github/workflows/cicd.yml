@@ -12,10 +12,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v2
 
-      - name: Install Node js
+      - name: Install Node.js
         uses: actions/setup-node@v2
         with:
-          node-version: '22'
+          node-version: '22.x'
 
       - name: Install Dependencies
         run: npm install
@@ -30,15 +30,13 @@ jobs:
       - name: Checkout the code
         uses: actions/checkout@v3
 
-      - name: Install Dependencie
+      - name: Install Dependencies
         run: npm install
 
-      - name: the Application By PM2
+      - name: Deploy the Application with PM2
         run: |
-          ls-la
+          ls -la
           pm2 status
-          pm2 delete Server || true
-          #pm2 restart all
-          pm2 start "npm start" --name="server"
-          pm2 save 
-
+          pm2 delete server || true
+          pm2 start npm --name "server" -- start
+          pm2 save
